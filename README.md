@@ -1,6 +1,6 @@
-# Forge Ops - Issue Tracking System
+# Forge Ops - Issue Tracking and Task Management System
 
-Forge Ops is a command-line application designed to help developers manage software development issues and track associated repositories. It provides a simple interface for creating, viewing, and listing issues, as well as managing a list of repositories.
+Forge Ops is a comprehensive command-line application designed to help developers manage software development issues, track associated repositories, and organize tasks. It provides a simple interface for creating, viewing, and listing issues, managing repositories, and maintaining task lists for projects, issues, or personal use.
 
 ## Features
 
@@ -12,6 +12,13 @@ Forge Ops is a command-line application designed to help developers manage softw
 *   **Repository Management:**
     *   Maintain a list of known repositories.
     *   Add new repositories to the system.
+*   **Task Management:**
+    *   Create and manage task lists with version control.
+    *   Associate task lists with issues, projects, or use as personal lists.
+    *   Track tasks with status (pending, in_progress, completed, cancelled).
+    *   Set priority levels (low, medium, high, critical).
+    *   Add comments to tasks with timestamps.
+    *   Filter and search tasks by various criteria.
 *   **Command-Line Interface:** Easy-to-use CLI for all functionalities.
 
 ## Setup and Installation
@@ -155,13 +162,80 @@ The project is organized as follows:
     *   `issue_tracker.py`: Manages issue creation, validation, and interaction logic.
     *   `repository_manager.py`: Handles operations related to repositories, including loading and saving from `repos.json`.
     *   `file_manager.py`: Manages the storage and retrieval of issue data from individual files.
-*   `utils/`: Includes utility modules, such as input validators (`validators.py`).
+    *   `task_manager.py`: Provides TaskManager class for creating and managing task lists with version control.
+*   `utils/`: Includes utility modules:
+    *   `validators.py`: Input validators for various data types.
+    *   `task_validators.py`: Validators and helper functions for task management.
 *   `issues/`: This directory stores the individual issue files, typically in JSON format. Each file represents a single issue.
+*   `tasks/`: This directory stores task list files in JSON format (created automatically when using TaskManager).
 *   `repos.json`: A JSON file that acts as a registry for known repository names.
 *   `.gitignore`: Specifies intentionally untracked files that Git should ignore.
 *   `pyproject.toml`: Project metadata and build system configuration (PEP 518).
 *   `uv.lock`: Lock file for the `uv` Python package installer and resolver.
 *   `README.md`: This file, providing an overview and guide to the project.
+
+## Task Management API
+
+The TaskManager class provides a programmatic interface for managing task lists. Here's how to use it:
+
+### Basic Usage
+
+```python
+from core.task_manager import TaskManager
+
+# Create or load a task list
+tm = TaskManager("my-project-tasks", created_by="John Doe")
+
+# Create a new task
+task_id = tm.create_task(
+    subject="Implement user authentication",
+    description="Add login and registration functionality",
+    priority="high",
+    status="pending"
+)
+
+# Update task status
+tm.update_task(task_id, status="in_progress")
+
+# Add a comment
+tm.add_comment(task_id, "Started working on the login form")
+
+# List all tasks
+tasks = tm.list_tasks()
+
+# Filter tasks by status or priority
+pending_tasks = tm.list_tasks(status="pending")
+high_priority_tasks = tm.list_tasks(priority="high")
+
+# Associate task list with an issue
+tm.set_association("issue", "ISSUE-001")
+```
+
+### Task List Features
+
+*   **Version Control**: Each task list includes version tracking for future compatibility.
+*   **Persistence**: Task lists are automatically saved to JSON files in the `tasks/` directory.
+*   **Associations**: Task lists can be associated with issues, projects, or used as personal lists.
+*   **Task Properties**:
+    *   `task_id`: Unique UUID for each task
+    *   `subject`: Brief title/subject
+    *   `description`: Detailed description
+    *   `status`: pending, in_progress, completed, or cancelled
+    *   `priority`: low, medium, high, or critical
+    *   `date_created`: ISO format timestamp
+    *   `comments`: List of timestamped comments
+
+### Available Methods
+
+*   `create_task()`: Create a new task
+*   `update_task()`: Update task properties
+*   `get_task()`: Retrieve a specific task by ID
+*   `list_tasks()`: List all tasks with optional filtering
+*   `delete_task()`: Remove a task from the list
+*   `add_comment()`: Add a timestamped comment to a task
+*   `set_association()`: Link the task list to an issue or project
+*   `get_summary()`: Get statistics about the task list
+*   `list_all_task_lists()`: Class method to list all available task lists
 
 ## Contributing
 
