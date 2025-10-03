@@ -12,6 +12,9 @@ Forge Ops is a command-line application designed to help developers manage softw
 *   **Repository Management:**
     *   Maintain a list of known repositories.
     *   Add new repositories to the system.
+*   **Task Management:**
+    *   Create and manage task lists for projects, issues, or personal use.
+    *   Tasks include ID, subject, description, status, priority, and comments.
 *   **Command-Line Interface:** Easy-to-use CLI for all functionalities.
 
 ## Setup and Installation
@@ -155,8 +158,10 @@ The project is organized as follows:
     *   `issue_tracker.py`: Manages issue creation, validation, and interaction logic.
     *   `repository_manager.py`: Handles operations related to repositories, including loading and saving from `repos.json`.
     *   `file_manager.py`: Manages the storage and retrieval of issue data from individual files.
+    *   `task_manager.py`: Provides a `TaskManager` class for managing task lists.
 *   `utils/`: Includes utility modules, such as input validators (`validators.py`).
 *   `issues/`: This directory stores the individual issue files, typically in JSON format. Each file represents a single issue.
+*   `task_lists/`: Stores task lists as JSON files.
 *   `repos.json`: A JSON file that acts as a registry for known repository names.
 *   `.gitignore`: Specifies intentionally untracked files that Git should ignore.
 *   `pyproject.toml`: Project metadata and build system configuration (PEP 518).
