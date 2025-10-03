@@ -13,6 +13,7 @@ Forge Ops is a command-line application designed to help developers manage softw
     *   Maintain a list of known repositories.
     *   Add new repositories to the system.
 *   **Command-Line Interface:** Easy-to-use CLI for all functionalities.
+*   **Task Planning Support:** Bootstrap task lists that can be associated with issues, projects, or personal workflows.
 
 ## Setup and Installation
 
@@ -143,7 +144,36 @@ python main.py <command> [options]
     # Or using Python directly
     python main.py help
     ```
-    *(Also available via `python main.py --help` or `python main.py -h`)*
+*(Also available via `python main.py --help` or `python main.py -h`)*
+
+### Task Planning Module
+
+Forge Ops now ships with a reusable `TaskManager` class that can be embedded into new commands or scripts when structured task
+planning is needed. A task list is stored as a JSON document under the `tasks/` directory and includes metadata about the
+creator, creation time, association (issue, project, or personal), and semantic versioning so it can evolve with the
+application.
+
+Each task contains a UUID, subject, description, status, date created, priority, and a comment history. Comments capture both
+the message and the timestamp they were added.
+
+Below is a minimal example that can be executed in an interactive Python shell:
+
+```python
+from core import TaskManager
+
+manager = TaskManager("Sprint Backlog", created_by="dev@example.com", association="project")
+task = manager.add_task(
+    subject="Wireframe authentication flow",
+    description="Sketch the new user onboarding screens.",
+    status="open",
+    priority="medium",
+)
+
+manager.add_comment(task.task_id, "Kick-off meeting scheduled for Monday.")
+```
+
+The `TaskManager` API also exposes helpers for listing, updating, and removing tasks, bumping the task list version, and
+retrieving metadata about the list for reporting purposes.
 
 ## Project Structure
 
@@ -155,6 +185,7 @@ The project is organized as follows:
     *   `issue_tracker.py`: Manages issue creation, validation, and interaction logic.
     *   `repository_manager.py`: Handles operations related to repositories, including loading and saving from `repos.json`.
     *   `file_manager.py`: Manages the storage and retrieval of issue data from individual files.
+    *   `task_manager.py`: Provides task list creation and management utilities backed by JSON files.
 *   `utils/`: Includes utility modules, such as input validators (`validators.py`).
 *   `issues/`: This directory stores the individual issue files, typically in JSON format. Each file represents a single issue.
 *   `repos.json`: A JSON file that acts as a registry for known repository names.
